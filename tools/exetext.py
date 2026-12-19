@@ -34,7 +34,7 @@ def rows():
         yield int(o, 16), int(cap), t
 
 
-def apply(exe, data, ent, errors):
+def apply(exe, data, ent, errors, disc=None):
     for o, cap, t in rows():
         # the slot must be this string's own: NUL (or a table) before it, NULs up to its capacity after its text
         end = exe.index(b'\0', o)

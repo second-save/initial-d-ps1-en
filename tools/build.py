@@ -96,13 +96,14 @@ def main():
     errors = []
     engine.patch(exe)
     story(exe, data, ent, errors)
+    files = {}   # other disc files a stage rewrites
     for mod in ('exetext', 'gfx'):   # optional stages, present once written
         if os.path.exists(f'{ROOT}/tools/{mod}.py'):
-            __import__(mod).apply(exe, data, ent, errors)
+            files.update(__import__(mod).apply(exe, data, ent, errors, disc) or {})
     if errors:
         print('\n'.join(errors)); sys.exit(f'{len(errors)} errors')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    disc.patch(out, {'/SLPS_017.93': bytes(exe), '/DATA.BIN': bytes(data)})
+    disc.patch(out, {'/SLPS_017.93': bytes(exe), '/DATA.BIN': bytes(data), **files})
     cue = out[:-4] + '.cue'
     open(cue, 'w').write(f'FILE "{os.path.basename(out)}" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n')
     print('built', out)
