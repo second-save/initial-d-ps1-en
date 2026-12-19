@@ -21,6 +21,26 @@ def story_en():
     return out
 
 
+DEBUG_CH = None   # --debug-chapter N: slot 505 ("New Game") plays chapter N straight through, no race, both endings
+
+
+def linear(cmds):
+    """Chapter without its race (10), result branch (11), next-chapter (15), movie (0f) and inner ends (1b), so one
+    run shows every text block: intro, lose branch, win branch. Entry-point rows (14) are re-indexed."""
+    keep = [k for k, c in enumerate(cmds) if c[0] not in (0x10, 0x11, 0x15, 0x0f, 0x1b) and not (c[0] == 0x14 and k > 4)]
+    idx = {}
+    for new_k, k in enumerate(keep): idx[k] = new_k
+    out = []
+    for k in keep:
+        c = cmds[k]
+        if c[0] == 0x14:
+            t = struct.unpack_from('<H', c, 2)[0] // 4
+            while t not in idx and t < len(cmds): t += 1
+            c = c[:2] + struct.pack('<H', idx.get(t, len(keep)) * 4) + c[4:]
+        out.append(c)
+    return out + [cmds[-1]]
+
+
 def story(exe, data, ent, errors):
     en = story_en()
     new = []
@@ -44,9 +64,11 @@ def story(exe, data, ent, errors):
                         except ValueError as x: errors.append(f'story {i}/{k}/{j}: {x}')
                 raw += b'@\n'
             cmds[k] = script.text_cmd(raw)
+        if DEBUG_CH == i: dbg = linear(cmds)
         nb = script.build(cmds)
         if len(nb) > script.BUFSIZE: errors.append(f'script {i}: {len(nb)} bytes > {script.BUFSIZE}')
         new.append(nb)
+    if DEBUG_CH: new[0] = script.build(dbg)
     # English runs one sector over the scripts' own span, so they move into DEMO00.TIM (entry 0, 66 sectors): a
     # trial-version screen that only the name table mentions. Their table rows in the EXE are rewritten.
     first, span = ent[0]
@@ -61,7 +83,11 @@ def story(exe, data, ent, errors):
 
 
 def main():
+    global DEBUG_CH
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else f'{ROOT}/build/initiald-en.bin'
+    if '--debug-chapter' in sys.argv:
+        DEBUG_CH = 504 + int(sys.argv[sys.argv.index('--debug-chapter') + 1])
+        out = f'{ROOT}/build/debug-ch{DEBUG_CH - 504}.bin'
     src = f'{ROOT}/rom/initiald.bin'
     disc = psxdisc.Disc(src)
     exe = bytearray(disc.read('/SLPS_017.93')); data = bytearray(disc.read('/DATA.BIN'))
