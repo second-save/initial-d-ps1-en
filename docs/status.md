@@ -10,7 +10,7 @@ Started 2026-12-19. User rulings: no honorifics, staff roll translated, graphics
   labels, course names.
 - Movies (tools/fmv.py): subtitles + cards of STORY1/4/5, staff roll of END1ST/2ND/3RD; `work/fmv/base.bin` cache.
 - Patch: dist/initial-d-en.xdelta (re-applied and compared), release/initial-d-en-v1.0.zip (patch + README.txt).
-  Patched .bin sha1 557b82f72d38aa3b4584445211a7ccd3b142b487.
+  Patched .bin sha1 cd8be0b552e7583f7bddd61a929a7d5d2d55c7ce.
   `tools/release.sh 1.0` rebuilds the patch and zip and checks the README hashes.
 - Media: `tools/trailer.py` (dist/initial-d-en-trailer.mp4, 87 s, silent) and `tools/trailer.py gif`
   (docs/media/initial-d-en.gif, under 1 MB), both from the `work/run/media` capture; YouTube text in dist/youtube.txt.

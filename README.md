@@ -32,7 +32,7 @@ You need your own copy of the game: Redump *Initial D (Japan)*, single track, MO
 | | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
 | Original `.bin` | 537,457,872 | `74c166eb` | `bc0b10868c2ec6900a21bb6c43fb2994` | `8ce1e804177ca4b5f67400833d09f8c885ce34b8` |
-| Patched `.bin` | 537,457,872 | `8555d8da` | `e077eaa289d1e7d97a29574b69057d0c` | `557b82f72d38aa3b4584445211a7ccd3b142b487` |
+| Patched `.bin` | 537,457,872 | `f3219eb8` | `a9b06969e260d7da61d96378e358749d` | `cd8be0b552e7583f7bddd61a929a7d5d2d55c7ce` |
 
 Download `initial-d-en.xdelta` from the Releases page and apply it with [xdelta3](https://github.com/jmacd/xdelta)
 or [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher):
