@@ -9,19 +9,20 @@ SHA1 = open(f'{ROOT}/rom.sha1').read().split()[0]
 WRAP = 32   # half-width characters per story line (256-px text texture)
 
 
-def tsv(path):
+def story_en():
+    """script/en/NNN.tsv rows: script, command, block, English (lines joined by a literal \\n)."""
     out = {}
-    if not os.path.exists(path): return out
-    for l in open(path, encoding='utf8'):
-        l = l.rstrip('\n')
-        if not l or l.startswith('#'): continue
-        f = l.split('\t')
-        out[tuple(f[:-1])] = f[-1]
+    for i in script.SCRIPTS:
+        p = f'{ROOT}/script/en/{i}.tsv'
+        if not os.path.exists(p): continue
+        for l in open(p, encoding='utf8'):
+            f = l.rstrip('\n').split('\t')
+            if len(f) == 4: out[tuple(f[:3])] = f[3]
     return out
 
 
 def story(data, ent, errors):
-    en = tsv(f'{ROOT}/script/story.en.tsv')
+    en = story_en()
     for i in script.SCRIPTS:
         s, c = ent[i]
         b = data[s * 2048:(s + c) * 2048]

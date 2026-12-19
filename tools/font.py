@@ -3,14 +3,14 @@ Library: glyphs() -> {byte code: 12 bytes}; CODE maps a text character to its by
 usage: font.py sheet OUT.png   (every glyph, for a look)
 
 The game's text parsers read the first byte of each 2-byte cell as a control code, so:
-  'p' (0x70, colour code) is stored as 0x7f, '@' and '[' are never emitted, and each line is padded to whole cells.
-Parsers that skip a space at a cell start by one byte (story text, 8001a990) need skip_space=True."""
+  'p' (0x70, colour code) is stored as 0x7f, space (half advance in two parsers) as 0x5f, '@' and '[' are never
+  emitted, and each line is padded to whole cells."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS = 12
 # characters outside ASCII (or unsafe at a cell start) and the byte that draws them
-ALIAS = {'p': 0x7f, '…': 0x5e, 'é': 0x60, '♪': 0x7c, '“': 0x22, '”': 0x22, '‘': 0x27, '’': 0x27}
+ALIAS = {' ': 0x5f, 'p': 0x7f, '…': 0x5e, 'é': 0x60, '♪': 0x7c, '“': 0x22, '”': 0x22, '‘': 0x27, '’': 0x27}
 
 
 def _load():
@@ -43,7 +43,7 @@ def glyphs():
                 if c == '#': b[r] |= 0x80 >> (x + off)
         out[code] = bytes(b)
         if ch == 'p': out[0x70] = bytes(b)
-    out[0x20] = bytes(ROWS)
+    out[0x20] = out[0x5f] = bytes(ROWS)
     return out
 
 
@@ -57,15 +57,11 @@ def code(ch):
 
 
 def encode_line(text, skip_space=False):
-    """One line (no newline) as whole cells. With skip_space, a space at a cell start is one byte, as the parser eats it."""
-    out, i = bytearray(), 0
+    """One line (no newline) as whole 2-byte cells; an odd length is padded with a blank. No byte is a parser control
+    code: space is 0x5f, 'p' is 0x7f. (skip_space is ignored, kept for callers.)"""
     text = text.rstrip(' ')
-    while i < len(text):
-        if skip_space and text[i] == ' ':
-            out.append(0x20); i += 1; continue
-        a = code(text[i]); b = code(text[i + 1]) if i + 1 < len(text) else 0x20
-        out += bytes((a, b)); i += 2
-    return bytes(out)
+    if len(text) & 1: text += ' '
+    return bytes(code(c) for c in text)
 
 
 def width(text):
