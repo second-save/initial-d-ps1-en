@@ -54,3 +54,23 @@ Shift-JIS in rodata, file 0x2600-0x4000 and 0x6a928; replaced in place (capacity
 - STORY1 / STORY4 / STORY5: story scenes with **burned-in Japanese subtitles** and a location card.
 - END1ST / END2ND / END3RD: three endings, the same **staff roll** burned in.
 - OPEN, ID_LOGO: no Japanese. ZDMY.STR: dummy copy of STORY5.
+
+## Save titles
+`8004e970(dst, chapter, block)` builds a save's title: `"頭文字Ｄ　"` + a chapter label from the table at 0x8007c560
+(14 pointers; [0] is the not-yet-cleared start) or, once the story is cleared, a clear-count label from 0x8007c5c4
+(12 pointers), + one of the tiny suffixes at 0x8007c598 and a block number `（１０）`..`（１６）` (0x8007c544).
+Callers: 8004ebac writes it into the memory card header (64-byte Shift-JIS title), 80054254 into the load list
+(64 bytes per slot at 0x800dc410). Full-width Shift-JIS only. `exetext.save_labels` repacks the labels in
+0x3dbc-0x3f14 (file) and rewrites both tables.
+
+## Movies (tools/fmv.py, fmvcues.py)
+- MOV/*.STR, 320x208, 15 fps, XA audio interleaved. jPSXdec items in `work/fmv/orig.idx` (fmv.py `ITEM`).
+- STORY1/4/5: opening location card (fades in and out on black) and white outlined subtitles in rows 170-208,
+  1 or 2 lines, some fade. `fmvcues.py NAME` finds the cues (white mask in the band, split when it changes) and
+  writes strips to transcribe; `script/fmv.tsv` holds frame ranges + English.
+- END1ST/2ND/3RD: the same 22 staff cards over three different videos (letterboxed, picture rows 28-184). A card
+  scrolls up into the picture while fading in, stands still, then fades out or scrolls on. Timing differs per
+  movie, so each card is located by matching a top-hat template of its END1ST hold frame (`fmv.track`).
+- Frames are replaced whole with `jpsxdec -replaceframes` on a copy of the disc (`work/fmv/base.bin`), which
+  build.py then uses as its source image. About 11,600 frames change, so the xdelta patch is large.
+- OPEN, ID_LOGO: no text. ZDMY.STR: dummy copy of STORY5, not played.

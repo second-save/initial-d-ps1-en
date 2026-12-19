@@ -1,0 +1,89 @@
+# Movie subtitles (burned into the frames): movie <TAB> first frame <TAB> last frame <TAB> English, | = line break.
+# Frame ranges come from tools/fmvcues.py (scene-cut halves of one line merged by hand). CARD:name = the opening location card.
+STORY1	0	88	CARD:AKINA
+STORY1	249	305	Whoa!! Takumi!|Look at that!!
+STORY1	352	411	…Never mind that, Itsuki.|Aren't we looking for Iketani's group?
+STORY1	503	536	Ah! That yellow car and the white one!!
+STORY1	554	600	Look, those two are the Takahashi brothers.
+STORY1	704	749	What do you think, bro…?
+STORY1	750	776	Nothing but scrubs…
+STORY1	783	833	Even our B-team could beat them easily.
+STORY1	883	932	What are we gonna do, Iketani?
+STORY1	951	1018	Sorry… I pushed too hard trying|to steal even a bit of their technique.
+STORY1	1025	1087	With Iketani's and Kenji's cars like this,|and they're the SpeedStars' aces…
+STORY1	1105	1164	So who's gonna race for us…?|Not me, no way.
+STORY1	1169	1230	Me neither.|We should call off today's race.
+STORY1	1231	1288	But a huge crowd's shown up.|We can't back out now.
+STORY1	1289	1345	Then what do we do?!
+STORY1	1346	1390	If we quit here, the SpeedStars|will be a laughingstock…
+STORY1	1441	1494	…So that's why we'd like|to call off this exchange race.
+STORY1	1518	1563	Hold on. You're not|sending out the Eight-Six?
+STORY1	1577	1597	The Eight-Six?
+STORY1	1603	1644	The tofu shop's Eight-Six!|Don't tell me it won't run!!
+STORY1	1650	1692	The car's here.|Quit stalling and bring it out…
+STORY1	1697	1728	Planning to win and run…?|Mr. Eight-Six…
+STORY1	1773	1836	I lost last time because you knew|the course better and I got careless.
+STORY1	1842	1877	I don't lose to the same guy twice!
+STORY1	1926	1964	Iketani,|let me do it.
+STORY1	1969	2009	If you let me, I'll win|no matter what…
+STORY1	2034	2049	Takumi…
+STORY1	2103	2143	The downhill attack is Takumi's!
+STORY4	0	62	CARD:AKINA
+STORY4	189	221	Think he'll come…?
+STORY4	231	257	He'll come.
+STORY4	268	321	Keisuke, this is something|I've been thinking about for a long time.
+STORY4	328	374	The day I lose on public roads,|I'll retire.
+STORY4	385	431	Don't talk like that at a time like this.|There's no way you'd lose, bro.
+STORY4	444	482	Don't make that pathetic face… Keisuke.
+STORY4	494	551	I've no intention of losing|in a place like this yet…
+STORY4	559	618	But a changing of the guard always comes…|Someday I'll lose to someone too!!
+STORY4	626	680	While I'm at it, I'll say it…|“Someday this one will pass me.”
+STORY4	691	744	Only two street racers|have ever made me think that.
+STORY4	749	775	One of them is…
+STORY4	782	817	Keisuke… you!!
+STORY4	820	879	Me…?!
+STORY4	883	897	That's right…
+STORY4	905	943	And the other one is…
+STORY4	1003	1051	I've been waiting.|I knew you'd come, though.
+STORY4	1058	1110	Impressive, picking up|that much skill at your age.
+STORY4	1117	1153	I'm truly impressed.
+STORY4	1164	1227	I think everyone's overrating me.|They've got the wrong idea.
+STORY4	1255	1322	I only drive well here|because I'm used to this road…
+STORY4	1328	1390	You say interesting things.|It happens a lot in this world, though…
+STORY4	1397	1465	Not understanding|your own self…
+STORY4	1477	1546	You'd do well to remember|that such things happen.
+STORY4	1554	1620	You're interesting.|I'd like a long talk with you someday.
+STORY4	1665	1676	Shall we begin?
+STORY5	0	82	CARD:USUI
+STORY5	435	454	He's here…
+STORY5	748	789	So this is the rumored|Eight-Six driver.
+STORY5	798	826	This is Takumi Fujiwara.
+STORY5	839	884	Are you really|the Eight-Six driver?
+STORY5	893	962	I can't believe it! Isn't he too young?
+STORY5	997	1032	Hey, how old are you?
+STORY5	1042	1058	I'm 18.
+STORY5	1071	1091	Eighteen?!
+STORY5	1102	1127	Two years younger than us, huh…
+STORY5	1144	1206	If he's younger, that's all|the more reason we can't lose.
+STORY5	1222	1259	Can't lose?
+STORY5	1266	1302	What does that mean, Mako?
+STORY5	1344	1390	Hey,|that blue Sileighty…
+STORY5	1403	1450	Yeah, and a pair of girls…
+STORY5	1457	1479	Could it be…
+STORY5	1490	1511	The fastest Sileighty on Usui?!
+STORY5	1528	1592	Iketani, I'm sorry…|I didn't mean to deceive you.
+STORY5	1600	1636	I just never found the moment to say it.
+STORY5	1660	1697	We're thinking|of quitting street racing.
+STORY5	1704	1791	But before we quit, I just have to|battle Akina's Eight-Six.
+STORY5	1798	1837	Please grant me this selfish wish.
+STORY5	1846	1861	Mako…
+STORY5	1868	1906	I'm fine with it, Iketani.
+STORY5	1912	1931	Takumi!!
+STORY5	1943	2017	We came all this way.|No need to just go home, right?
+STORY5	2024	2051	That's the Eight-Six guy for you.
+STORY5	2060	2079	You get it.
+STORY5	2105	2119	Um…
+STORY5	2127	2153	The details can wait…
+STORY5	2170	2196	Just the two of us, nice and slow…
+STORY5	2210	2236	Let's get started…
+STORY5	2257	2279	Let's go, Mako!

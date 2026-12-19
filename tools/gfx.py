@@ -148,8 +148,7 @@ def title(t):
     y0, y1 = 176, 204
     ink = rgb[y0:y1].min(2) > 110
     ink = np.asarray(Image.fromarray((ink * 255).astype('u1')).filter(ImageFilter.MaxFilter(5))) > 0
-    src = t.px[y0 - 30:y1 - 30]   # the same road texture a little higher up, where there is no lettering
-    band = t.px[y0:y1]; band[ink] = src[ink]; t.px[y0:y1] = band
+    inpaint16(t, (slice(y0, y1), slice(0, t.w)), ink)
     cov = text_mask(['©1999 Shuichi Shigeno   ©1999 Kodansha/JAM'], SERIF, 13, t.w, t.h, 160, 191)
     blend16(t, np.clip(blur(cov, 1.0) * 1.5, 0, 1), (0, 0, 0))
     blend16(t, cov, (232, 232, 232))
@@ -226,18 +225,22 @@ def grpr_mj(t):
 
 
 def course(name):
-    """Course select art: the brush kanji on the left become the name, written bottom-to-top in the same whites."""
+    """Course select art: the brush kanji on the left become the name, written down the same column in the same whites."""
     def f(t):
         bg = int(np.bincount(t.px.ravel()).argmax())
         rgb = t.rgb().astype(int)
         whiteish = (t.px != bg) & ~(rgb[..., 1] > rgb[..., 0] + 16)   # everything but the green wireframe
         left = np.zeros_like(whiteish); left[:, :122] = True
         t.px[whiteish & left] = bg
+        # top to bottom, in the upper 3/4 of the column: the Goal marker is drawn over the bottom of it
+        L = 178
         f_ = ImageFont.truetype(ITAL, 46 * 4)
-        im = Image.new('L', (250 * 4, 60 * 4), 0); d = ImageDraw.Draw(im)
-        tw = d.textlength(name, font=f_); d.text(((250 * 4 - tw) / 2, 2 * 4), name, font=f_, fill=255)
-        cov = np.asarray(im.resize((250, 60), Image.LANCZOS).rotate(90, expand=True), float) / 255   # (250, 60)
-        sh = np.zeros((t.h, t.w)); sh[3:253, 22:82] = cov
+        tw = ImageDraw.Draw(Image.new('L', (8, 8))).textlength(name, font=f_)
+        if tw > L * 4: f_ = ImageFont.truetype(ITAL, int(46 * 4 * L * 4 / tw))
+        im = Image.new('L', (L * 4, 60 * 4), 0); d = ImageDraw.Draw(im)
+        tw = d.textlength(name, font=f_); d.text(((L * 4 - tw) / 2, 30 * 4), name, font=f_, fill=255, anchor='lm')
+        cov = np.asarray(im.resize((L, 60), Image.LANCZOS).rotate(-90, expand=True), float) / 255   # (L, 60)
+        sh = np.zeros((t.h, t.w)); sh[8:8 + L, 42:102] = cov
         shadow = np.roll(np.roll(sh, 2, 0), 2, 1)
         t.px[(shadow > 0.5) & (t.px == bg)] = nearest(t, (64, 64, 64), skip=(bg,))
         t.px[sh > 0.3] = nearest(t, (150, 150, 150), skip=(bg,)); t.px[sh > 0.6] = nearest(t, (248, 248, 248), skip=(bg,))

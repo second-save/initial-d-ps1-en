@@ -6,4 +6,4 @@ cd "$(dirname "$0")/../.." || exit 1
 n=$1; frames=${2:-16000}
 .venv/bin/python -X utf8 tools/build.py --debug-chapter $n >/dev/null || exit 1
 rm -rf work/run/ch$n
-tools/run.sh build/debug-ch$n.cue ch$n --route-str "1900 -;6 start;200 -;6 start;200 -;6 circle;500 -" --frames $frames --mash 45 --mash-key circle --shot-every 44 2>&1 | tail -1
+tools/run.sh build/debug-ch$n.cue ch$n --route-str "1900 -;6 start;200 -;6 start;200 -;6 circle;500 -" --frames $frames --mash 45 --mash-key circle --shot-every 44 --sav work/blank.mcd 2>&1 | tail -1

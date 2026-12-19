@@ -1,0 +1,136 @@
+# Staff roll of the three ending movies (END1ST/2ND/3RD), burned into the frames by tools/fmv.py.
+# card HOLD X0 Y0 X1 Y1 = a card as it stands still in END1ST frame HOLD, Japanese text inside that box.
+# Lines under it replace it, centred on the box: "#..." = a role heading (small italics), others = names.
+# Names: given name first, Hepburn without macrons; readings of the kanji are best guesses.
+card 159 58 56 262 150
+#Original Work
+Shuichi Shigeno
+(Serialized in Kodansha's Young Magazine)
+card 270 108 66 262 128
+#Production
+Yoshiyuki Kurihara (Kodansha)
+card 350 62 66 266 128
+#Executive Producer
+Yasuo Katsuki (Kodansha)
+card 430 86 66 248 140
+#Chief Producers
+Katsuhiko Sugiyama (JAM)
+Hiroyuki Fukumoto (Kodansha)
+card 516 100 56 240 138
+#Producers
+Akio Ito (Kodansha)
+Kazutoshi Sugata (JAM)
+card 600 42 44 280 158
+#Sound Supervisor
+Koichi Tsurunari (Kodansha)
+#Marketing Directors
+Tomoyuki Sakamoto · Satoshi Tsukakoshi
+Masakazu Roppongi (Kodansha)
+card 680 58 52 272 172
+#Promotion
+Yozo Takahashi · Takeyuki Shirato
+Yumiko Maruyama · Osamu Yoshiba
+(Kodansha)
+Ayumi Ikeda · Emiko Sugino
+card 760 84 34 246 172
+#Development
+JAM Co., Ltd.
+#Chief Director
+Kazutoshi Sugata
+#Directors
+Sosuke Kashiwabara · Yasufumi Suzuki
+card 855 88 54 228 158
+#Art Director
+Kazuhiro Hayashida
+#Game Design
+Kazutoshi Sugata
+card 920 54 46 280 180
+#System Programmer
+Makoto Goto
+#3D Main Programmer
+Natsuki Shimizu
+#Sub Programmers
+Kenji Kitamura · Masaki Tanaka
+Yoshihiro Kuroiwa
+card 1000 44 48 290 174
+#Movie Production
+Kazuhiro Hayashida · Yoshikazu Aoki
+#Graphics
+Kazutoshi Sugata · Keiji Kuniyoshi
+Sosuke Kashiwabara · Kazuhiro Hayashida
+Yoshikazu Aoki · Kenichi Ueyama
+card 1084 86 80 244 132
+#Sound Production
+Masayuki Michida
+card 1160 18 30 300 180
+#Opening Theme
+“Midnight Scramble”
+Produce: Taisei <Sharam Q>, Seiji Ishikawa
+(Taisei appears courtesy of BMG JAPAN)
+Music & Arrangement: Taisei
+Guitar: Shinichiro Ishihara
+Bass: Kouichi Terasawa
+Drums: Munetaka Higuchi
+Keyboards: Taisei
+card 1240 16 34 314 166
+#Ending Theme
+“Jikaimon e no Hikari”
+Produce: Taisei <Sharam Q>, Seiji Ishikawa
+Music & Arrangement: Taisei
+Guitar: Shinichiro Ishihara
+Chorus: Emi Makiho
+(appears courtesy of NIPPON COLUMBIA CO., LTD.)
+card 1320 64 34 310 176
+#BGM Composition & Arrangement
+Hideo Suzuki
+#Assistant
+Daisuke Kodama
+#Sound Effects
+Hiroyuki Hamada (T's Music)
+Yasufumi Suzuki (JAM)
+#Music Publisher
+Nu Create Co., Ltd.
+card 1400 64 38 262 176
+#Cover Illustration
+Drawing: Takeshi Ito
+Art: Tadashi Kudo
+Cel Painting: Mai Hattori
+Special Effects: Noriyuki Ota
+Production: OLM
+card 1480 18 32 300 178
+#Production Cooperation
+A-Dash Promotion Inc.
+T's Music Co., Ltd.
+OLM, Inc.
+Sai Co., Ltd.
+Metrowerks Co., Ltd.
+moi, inc.
+Komatetsu-gumi
+card 1566 94 54 246 152
+#Editorial Cooperation
+Hajime Tamiya
+Keiichi Kimura
+(Young Magazine Editorial Dept.)
+card 1640 24 30 304 178
+#Special Thanks
+Katsunobu Yamashita · Isao Kurosawa (Kodansha)
+Yumiko Tsukada (JAM) · Keiki Yokokawa
+Tetsuji Nakamura · Takashi Kono · Kiyofumi Hashinokuchi
+Shinya Tanaka · Junzo Shimada · Shoji Ueda · Takashi Kashima
+Masaya Yamaguchi · Tadashi Sakase · Satoru Yamamoto
+Tomomi Sugata · Euan Herb Reynolds
+Tomoaki Hanawa
+card 1734 24 48 300 148
+#Cover & Software Manual Design
+Ryuzo Nagase (SMC)
+#Software Manual Editing
+Kenji Saeki
+card 1800 88 44 224 156
+#Planning & Production
+Kodansha Ltd.
+JAM Co., Ltd.
+#Publisher & Distributor
+Kodansha Ltd.
+card 1955 76 84 280 124
+© 1999 Shuichi Shigeno
+© 1999 Kodansha / JAM

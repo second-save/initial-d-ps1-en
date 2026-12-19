@@ -34,9 +34,9 @@ def linear(cmds):
     for k in keep:
         c = cmds[k]
         if c[0] == 0x14:
-            t = struct.unpack_from('<H', c, 2)[0] // 4
+            t = struct.unpack_from('<H', c, 2)[0]          # entry point = command index
             while t not in idx and t < len(cmds): t += 1
-            c = c[:2] + struct.pack('<H', idx.get(t, len(keep)) * 4) + c[4:]
+            c = c[:2] + struct.pack('<H', idx.get(t, len(keep))) + c[4:]
         out.append(c)
     return out + [cmds[-1]]
 
@@ -88,7 +88,8 @@ def main():
     if '--debug-chapter' in sys.argv:
         DEBUG_CH = 504 + int(sys.argv[sys.argv.index('--debug-chapter') + 1])
         out = f'{ROOT}/build/debug-ch{DEBUG_CH - 504}.bin'
-    src = f'{ROOT}/rom/initiald.bin'
+    import fmv
+    src = fmv.render()   # copy of rom/initiald.bin with the English movie frames (cached in work/fmv)
     disc = psxdisc.Disc(src)
     exe = bytearray(disc.read('/SLPS_017.93')); data = bytearray(disc.read('/DATA.BIN'))
     assert hashlib.sha1(exe).hexdigest() == SHA1_EXE, 'wrong SLPS_017.93: rom/initiald.bin is not the expected dump'
