@@ -1,0 +1,9 @@
+jPSXdec: PSX media decoder (non-commercial) v2.1 (beta)
+Mac OS X 27.0.1
+Java 25.0.5.0.3
+Dec 19, 2026, 12:06:31 PM
+[INFO] Filename:rom/initiald.bin|Sector size:2352|Sector count:228511|First sector offset:0
+[INFO] #:9742|ID:MOV/STORY5.STR[0.0]|Sectors:181916-205116|Type:XA|File:1|Channel:1|Stereo?:Yes|Samples/Sec:37800|Bits/Sample:4|Sector stride:8|Disc speed:2x
+[INFO] Format: wav
+[INFO] Volume: 100%
+[INFO] Filename: MOV/STORY5.STR[0.0].wav

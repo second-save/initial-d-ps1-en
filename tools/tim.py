@@ -12,7 +12,7 @@ def decode(d, o, pal=0):
     if fl & 8:
         cl, cx, cy, cw, ch = struct.unpack_from('<IHHHH', d, p)
         clut = struct.unpack_from(f'<{cw * ch}H', d, p + 12); p += cl
-    il, x, y, w, h = struct.unpack_from('<IHHHH', d, p); px = d[p + 12:p + il]
+    il, x, y, w, h = struct.unpack_from('<IHHHH', d, p); px = d[p + 12:p + 12 + w * h * 2]   # some files' length field leaves out its 12-byte header
     bpp = [4, 8, 16, 24][fl & 3]
     if bpp == 16:
         W = w; data = [c15(v) for v in struct.unpack(f'<{w * h}H', px)]
