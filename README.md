@@ -3,6 +3,8 @@
 A fan translation of *Initial D* (頭文字D, Kodansha / JAM 1999) for the PlayStation: the story mode of the first
 stage, from the exchange race with the RedSuns to Emperor, told with pre-rendered scenes and movies between races.
 
+![Initial D in English](docs/media/initial-d-en.gif)
+
 | | | |
 |---|---|---|
 | ![](docs/media/01_story.png) | ![](docs/media/02_card.png) | ![](docs/media/03_movie.png) |
@@ -30,7 +32,7 @@ You need your own copy of the game: Redump *Initial D (Japan)*, single track, MO
 | | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
 | Original `.bin` | 537,457,872 | `74c166eb` | `bc0b10868c2ec6900a21bb6c43fb2994` | `8ce1e804177ca4b5f67400833d09f8c885ce34b8` |
-| Patched `.bin` | 537,457,872 | `0b171865` | `0ea52ad7db8229609d101cf479ef517f` | `3a47b135569daecb53c7f4bd89d469986a5b508a` |
+| Patched `.bin` | 537,457,872 | `8555d8da` | `e077eaa289d1e7d97a29574b69057d0c` | `557b82f72d38aa3b4584445211a7ccd3b142b487` |
 
 Download `initial-d-en.xdelta` from the Releases page and apply it with [xdelta3](https://github.com/jmacd/xdelta)
 or [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher):
@@ -50,7 +52,8 @@ Tested in PCSX-Redux (movies checked by decoding them back with jPSXdec). It sho
   post-win scenes were only seen through the debug build. If a box overflows or reads wrong, please open an issue
   with a screenshot.
 - Staff-roll name readings are best guesses from the kanji.
-- In the movies, a subtitle that sits over something white (a shirt collar) leaves a soft smudge where the Japanese was.
+- In the movies, the Japanese subtitle is erased under the English one: a soft blurred band stays behind the text,
+  with faint specks where it crossed something white (a shirt collar).
 
 ## Building from source
 Python 3.14 with `capstone pillow numpy`, Java and [jPSXdec](https://github.com/m35/jpsxdec) for the movies; your

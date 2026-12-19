@@ -35,14 +35,19 @@ def blur(a, r):
     return np.asarray(Image.fromarray(np.clip(a, 0, 255).astype('u1')).filter(ImageFilter.GaussianBlur(r)), float)
 
 
+def erode(m, r):
+    return np.asarray(Image.fromarray((m * 255).astype('u1')).filter(ImageFilter.MinFilter(2 * r + 1))) > 0
+
+
 def erase(a, m):
-    """Replace masked pixels by a blur of the unmasked ones around them."""
+    """Replace masked pixels by a blur of the unmasked ones around them (a wider blur where few are near)."""
     keep = (~m).astype(float)
-    wgt = blur(keep * 255, 5) / 255
     out = a.copy()
+    w5, w12 = blur(keep * 255, 5) / 255, blur(keep * 255, 12) / 255
     for c in range(3):
-        fill = blur(a[..., c] * keep, 5) / np.maximum(wgt, 0.02)
-        out[..., c][m] = fill[m]
+        f5 = blur(a[..., c] * keep, 5) / np.maximum(w5, 0.02)
+        f12 = blur(a[..., c] * keep, 12) / np.maximum(w12, 0.02)
+        out[..., c][m] = np.where(w5 > 0.15, f5, f12)[m]
     return out
 
 
@@ -94,7 +99,9 @@ def sub_frames(name, a, b, text, lo, hi):
     votes = sum(band_mask(load(name, n)) for n in range(a, b + 1))
     m = votes > (b - a + 1) * 0.5
     ys = np.where(m.any(1))[0]
-    hole = dilate(m, 3); ring = dilate(m, 2) & ~dilate(m, 1)
+    # white areas thicker than a glyph stroke are picture (a shirt), not text: erasing them left dark smears
+    thick = dilate(erode(m, 2), 2) & m
+    hole = dilate(m & ~thick, 3) & ~erode(thick, 1); ring = dilate(m, 2) & ~dilate(m, 1)
     layer = text_layer(text.split('|'), 12, (ys.min() + ys.max() + 1) / 2 - 0.5)
     lum = lambda x: x.sum(2) / 3
     con = {n: lum(load(name, n))[m].mean() - lum(load(name, n))[ring].mean() for n in range(lo, hi + 1)}
@@ -102,7 +109,7 @@ def sub_frames(name, a, b, text, lo, hi):
     for n in range(lo, hi + 1):
         alpha = min(1.0, max(0.0, con[n] / ref))
         if a <= n <= b and alpha > 0.7: alpha = 1.0
-        if alpha < 0.12: continue
+        if alpha < 0.03: continue
         yield n, draw(erase(load(name, n), hole), layer, alpha)
 
 

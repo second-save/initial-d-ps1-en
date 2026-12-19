@@ -1,7 +1,7 @@
 # Status
 
 Started 2026-12-19. User rulings: no honorifics, staff roll translated, graphics text in scope, all pre-approved
-(docs/decisions.md). **Not published**: no remote repo, no release upload; both need the user's say-so.
+(docs/decisions.md). Published 2026-12-19 at github.com/second-save/initial-d-ps1-en (v1.0), at the user's request.
 
 ## Done (v1.0 build, 2026-12-19)
 - Story dialogue, 12 chapters / 516 blocks (script/en, lint 0 errors), half-width font hook, scripts relocated to DATA.BIN entry 0.
@@ -10,13 +10,19 @@ Started 2026-12-19. User rulings: no honorifics, staff roll translated, graphics
   labels, course names.
 - Movies (tools/fmv.py): subtitles + cards of STORY1/4/5, staff roll of END1ST/2ND/3RD; `work/fmv/base.bin` cache.
 - Patch: dist/initial-d-en.xdelta (re-applied and compared), release/initial-d-en-v1.0.zip (patch + README.txt).
-  Patched .bin sha1 3a47b135569daecb53c7f4bd89d469986a5b508a.
+  Patched .bin sha1 557b82f72d38aa3b4584445211a7ccd3b142b487.
+  `tools/release.sh 1.0` rebuilds the patch and zip and checks the README hashes.
+- Media: `tools/trailer.py` (dist/initial-d-en-trailer.mp4, 87 s, silent) and `tools/trailer.py gif`
+  (docs/media/initial-d-en.gif, under 1 MB), both from the `work/run/media` capture; YouTube text in dist/youtube.txt.
 
 ## Checked in the emulator (PCSX-Redux headless)
 - Smoke boot; title, options, key config, practice mission select, free-running car/tuning/course select.
 - Chapter 1 for real: story -> subtitled movie -> loading -> race -> Retire (START confirms) -> lose scene -> YOU LOST.
 - Every chapter through `tools/debug/chapter.sh N` (text sheets in work/qa); save prompt after a win branch (ch4).
 - Memory card save + slot list from Options (blank card: tools/mkcard.py).
+- Visual QA: 69 sheets in work/qa/tour read by reviewer subagents (`qa_gate.py`, brief in docs/visual-qa-brief.md).
+  Fixed from it: subtitle erase blacking out white shirts, a faint Japanese frame at each subtitle fade-in, two
+  one-word last lines in chapter 12, "You can save here." off-centre.
 - Movies decoded back from the patched disc with jPSXdec (`fmv.py check`).
 
 ## Not checked

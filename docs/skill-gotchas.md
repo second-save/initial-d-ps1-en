@@ -10,3 +10,5 @@
 - references/graphics.md: for burned-in scrolling credits over video, tracking each card against a template of its
   hold frame (normalised correlation of a top-hat filter) was far more robust than building a text mask in scroll space.
 - zsh: `$VAR` holding several words is not split; build argument lists with `$(...)` or pass them quoted to a helper.
+- references/platform-ps1.md (FMV subtitles): a white-pixel vote mask also catches white clothing; erase only the parts thinner than a glyph stroke (mask minus its opening), and paint fade frames down to ~3% contrast or one faint Japanese frame survives each fade-in.
+- references/emulator-qa.md: killing emu.py right after a PCSX-Redux run ends leaves unconverted `.psx` shots; wait for its exit line.
