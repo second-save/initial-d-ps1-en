@@ -1,0 +1,82 @@
+# SLPS_017.93 strings, replaced in place: file offset <TAB> capacity (bytes incl. NUL) <TAB> English.
+# \n and @ are the game's own line/page codes, {pN} a colour code, full-width characters stay Shift-JIS.
+# Yes/No lines keep the Japanese column layout (the cursor box is drawn at fixed positions).
+0x2634	64	An unsupported\ncontroller is in\ncontroller port 2.
+0x2674	64	An unsupported\ncontroller is in\ncontroller port 1.
+0x26b4	60	No controller is\nconnected to\ncontroller port 2.
+0x26f0	60	No controller is\nconnected to\ncontroller port 1.
+0x272c	60	No neGcon is\nconnected to\ncontroller port 2.
+0x2768	60	No neGcon is\nconnected to\ncontroller port 1.
+0x27a4	44	Vibration function\n\n　　ＯＮ　　ＯＦＦ
+0x27d0	28	Max value\nadjusted.
+0x27ec	72	Twist the neGcon\nall the way left\nand press the\nSTART button.
+0x2834	72	Twist the neGcon\nall the way right\nand press the\nSTART button.
+0x287c	64	Let go of the\nneGcon and press\nthe START button.
+0x28bc	44	Adjusting the\nneGcon's max\nvalue.
+0x2994	48	Clear the Akina course\nwith rank A or better
+0x29c4	52	Clear Akina's second half\nwith rank A or better
+0x29f8	40	Clear the hairpin with\nrank A or better
+0x2a20	52	Clear Akina's first half\nwith rank A or better
+0x2a54	40	Clear the hairpin with\nrank B or better
+0x2a7c	52	Clear 3 corners in a row\nin under 17.00 seconds
+0x2ab0	60	Clear the S-curve with rank\nA or better in under 15.30s
+0x2aec	60	Clear the S-curve with rank\nB or better in under 20.00s
+0x2b28	36	Clear the S-curve\nat rank C or up
+0x2b94	36	Nicely done.\nRemember that.
+0x2bb8	16	Oh-ho…
+0x2bc8	36	Not bad.\nKeep it up.
+0x2bec	44	You drove it right.\nDon't forget the feel.
+0x2c18	20	…Not bad.
+0x2c2c	40	You haul tofu daily.\nOf course you can!
+0x2c54	44	Well,\nnot bad at all.\nKeep it up.
+0x2c80	36	Don't get cocky\nover just this!
+0x2ca4	48	Well, it's basic.\nOf course you\ncan do it!
+0x2cd4	32	Think!\nMind the balance.
+0x2cf4	44	Speed and drift timing.\nIt's that simple!!
+0x2d20	48	Kids these days\ncan't do this?\nOne more time!
+0x2d50	56	You don't even get this?\nSpeed and drift timing!
+0x2d88	32	Can't do this?\nNo future!!
+0x2da8	44	What was that…\nFind the best line!!
+0x2dd4	36	Think about your\ndrift timing!!
+0x2df8	44	You can't even do this?\nStart over!
+0x2e24	36	You can't even do this?\nGive up.
+0x3474	76	……\nTime@      －－：－－．－－\nOverall rating@          Retired
+0x34c0	112	Pathetic…\nDriving like that@is just showing off!!\nTime@      ￥\nOverall rating@          Rank E
+0x3530	120	A wasted trip…@You're not what I heard.\nEven our B-team would win!\nTime@      ￥\nOverall rating@          Rank D
+0x35a8	152	Your driving shows no@logical thought at all.\nTo me, it's unbelievably@reckless driving.\nTime@      ￥\nOverall rating@          Rank C
+0x3640	188	Fast on straights: a novice.@Corners mastered: mid-level…\nAn expert pulls ahead at@a third point…\nDo you see what I mean?\nTime@      ￥\nOverall rating@          Rank B
+0x36fc	104	Feels like I finally found@a rival to get fired up for!\nTime@      ￥\nOverall rating@          Rank A
+0x3764	164	Still, that's fast!!\nThere are points even I@can't figure out…\nNow I want you…@On my new team!\nTime@      ￥\nOverall rating@          Rank S
+0x38a4	28	You can save here.
+0x38c0	40	How do you want\n       to start?
+0x38e8	48	OK to load?\n   ( Yes  / No )
+0x3918	48	OK to save?\n   ( Yes  / No )
+0x3948	24	Load which one?
+0x3960	24	Save to which slot?
+0x3978	72	If you start like this,\nrankings and key config\nwill not be saved.
+0x39c0	44	Retry?\n     ( Yes  / No )
+0x39ec	36	No system file\nfound.
+0x3a10	40	The system file is corrupted.
+0x3a38	64	Create a\nsystem file?\n     ( Yes  / No )
+0x3a78	20	Formatted.
+0x3a8c	44	Formatted.\nCreating system file.
+0x3ab8	24	Not formatted.
+0x3ad0	88	Not formatted. If you start now,\nrankings and key config\nwill not be saved.
+0x3b28	40	Format it?\n   ( Yes  / No )
+0x3b50	28	No data file found.
+0x3b6c	32	The data file is corrupted.
+0x3b8c	32	A write error occurred.
+0x3bac	28	Not enough free blocks.
+0x3bc8	32	Memory card\ndetected.
+0x3be8	44	The memory card\n is not formatted.
+0x3c14	64	No memory card\nin MEMORY CARD\nslot 1.
+0x3c54	48	System file\n    checking…
+0x3c84	20	{p5}Formatting…{p0}
+0x3c98	40	Memory card\n  reading data…
+0x3cc0	72	     {p3}Loading…{p0}\n(Do not remove\n     the memory card)
+0x3d08	72	     {p4}Saving…{p0}\n(Do not remove\n     the memory card)
+0x3d50	24	Finished successfully.
+0x3f5c	12	Continue
+0x3f74	12	New Game
+0x6a928	68	You must clear PRACTICE's\nBeginner class first.
+0x6a998	20	００：００．００

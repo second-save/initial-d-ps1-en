@@ -21,8 +21,9 @@ def story_en():
     return out
 
 
-def story(data, ent, errors):
+def story(exe, data, ent, errors):
     en = story_en()
+    new = []
     for i in script.SCRIPTS:
         s, c = ent[i]
         b = data[s * 2048:(s + c) * 2048]
@@ -44,8 +45,19 @@ def story(data, ent, errors):
                 raw += b'@\n'
             cmds[k] = script.text_cmd(raw)
         nb = script.build(cmds)
-        if len(nb) > min(c * 2048, script.BUFSIZE): errors.append(f'script {i}: {len(nb)} bytes > {min(c * 2048, script.BUFSIZE)}')
-        data[s * 2048:(s + c) * 2048] = nb.ljust(c * 2048, b'\0')[:c * 2048]
+        if len(nb) > script.BUFSIZE: errors.append(f'script {i}: {len(nb)} bytes > {script.BUFSIZE}')
+        new.append(nb)
+    # English runs one sector over the scripts' own span, so they move into DEMO00.TIM (entry 0, 66 sectors): a
+    # trial-version screen that only the name table mentions. Their table rows in the EXE are rewritten.
+    first, span = ent[0]
+    pos = first
+    data[first * 2048:(first + span) * 2048] = bytes(span * 2048)
+    for i, nb in zip(script.SCRIPTS, new):
+        n = -(-len(nb) // 2048)
+        data[pos * 2048:pos * 2048 + len(nb)] = nb
+        struct.pack_into('<II', exe, databin.TAB + 8 * i, pos, n)
+        pos += n
+    assert pos <= first + span
 
 
 def main():
@@ -57,7 +69,7 @@ def main():
     ent = databin.entries(exe)
     errors = []
     engine.patch(exe)
-    story(data, ent, errors)
+    story(exe, data, ent, errors)
     for mod in ('exetext', 'gfx'):   # optional stages, present once written
         if os.path.exists(f'{ROOT}/tools/{mod}.py'):
             __import__(mod).apply(exe, data, ent, errors)
