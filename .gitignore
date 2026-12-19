@@ -1,0 +1,11 @@
+rom/
+build/
+work/
+dist/
+release/
+.venv/
+__pycache__/
+TwinBee RPG (Japan, Asia)/
+*.sstate
+.DS_Store
+*.7z
